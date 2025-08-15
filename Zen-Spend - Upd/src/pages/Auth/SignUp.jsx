@@ -1,0 +1,95 @@
+import React, {useState} from "react";
+import AuthLayout from "../../components/layouts/AuthLayout";
+import { Link, useNavigate } from "react-router-dom";
+import Input from "../../components/inputs/input";
+import { validateEmail } from "../../utils/helper"; //Calling helper function for email validation
+import ProfilePhotoSelector from "../../components/inputs/ProfilePhotoSelector"; // Importing ProfilePhotoSelector component
+
+
+const SignUp = () => {
+  const [profilePic, setProfilePic] = useState("");
+  const [fullname, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [error, setError] = useState(null);
+  
+  const navigate = useNavigate();
+
+  // Handle sign-up form submission
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    let profileImageUrl = "";
+    if (!fullname) {
+      setError("Full name is required");
+      return;
+    }
+    if (!validateEmail(email)) {
+      setError("Please enter a valid email");
+      return;
+    }
+    if (!password) {
+      setError("Password is required");
+      return;
+    }
+
+    setError(null);
+
+    //Sign-up API call
+  };
+  
+  return (
+    <AuthLayout>
+      <div className="lg:w-[100%] h-auto md:h-full mt-10 md:mt-0 flex flex-col justify-center">
+        <h3 className="text-3xl font-bold text-violet-800 text-center mb-1">Create your Account!</h3>
+        <p className="text-slate-700 text-center mb-6">Join us to grow more!!</p>
+
+        <form onSubmit={handleLogin}>
+
+          <ProfilePhotoSelector image={profilePic} setImage={setProfilePic} />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Input
+            value={fullname}
+            onChange={(e) => setFullName(e.target.value)}
+            type="text"
+            label="Full Name"
+            placeholder="Enter your full name"
+          />
+          <Input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            type="email"
+            label="Email Address"
+            placeholder="zen@example.com"
+          />
+          <div className="col-span-2">
+          <Input
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            type="password"
+            label="Password"
+            placeholder="Min 8 characters"
+          />
+          </div>
+          </div>
+
+          {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
+                    <button type="submit" className="btn-primary">
+                      Sign Up
+                    </button>
+                    <p className="text-[13px] text-slate-800 text-center mt-3">
+                      Already have an account?{" "}
+                      <Link className="font-medium text-violet-600 hover:underline" to="/login">
+                        Login
+                      </Link>
+                    </p>
+
+          </form>
+      </div>
+    </AuthLayout>
+  );
+}
+
+export default SignUp;
